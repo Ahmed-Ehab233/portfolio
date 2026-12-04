@@ -29,7 +29,8 @@ export const skillCategories: SkillCategory[] = [
       { name: 'Power Query' },
       { name: 'Excel' },
       { name: 'Matplotlib' },
-      { name: 'Seaborn' },
+      { name: 'Seaborn' }, 
+      { name: 'Plotly'}
     ],
   },
   {
@@ -49,7 +50,10 @@ export const skillCategories: SkillCategory[] = [
     status: 'Currently Developing',
     skills: [
       { name: 'ETL / Data Pipelines' },
+      { name: 'Data Modeling'}
       { name: 'Distributed Computing' },
+      { name: 'Hadoop'},
+      { name: 'Spark'},
       { name: 'Docker' },
       { name: 'Git' },
       { name: 'Airflow'},
