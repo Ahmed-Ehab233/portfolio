@@ -52,6 +52,7 @@ export const skillCategories: SkillCategory[] = [
       { name: 'Distributed Computing' },
       { name: 'Docker' },
       { name: 'Git' },
+      { name: 'Airflow'},
     ],
   },
 ];
