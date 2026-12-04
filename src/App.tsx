@@ -27,9 +27,9 @@ function App() {
         <About />
         <Education />
         <Skills />
-        <Projects />
         <Experience />
         <Certifications />
+        <Projects />
         <Services />
         <Contact />
       </main>
