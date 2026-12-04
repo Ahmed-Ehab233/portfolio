@@ -50,7 +50,7 @@ export const skillCategories: SkillCategory[] = [
     status: 'Currently Developing',
     skills: [
       { name: 'ETL / Data Pipelines' },
-      { name: 'Data Modeling'}
+      { name: 'Data Modeling'},
       { name: 'Distributed Computing' },
       { name: 'Hadoop'},
       { name: 'Spark'},
