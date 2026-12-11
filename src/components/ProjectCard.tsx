@@ -14,6 +14,7 @@ import type { Project } from '@/data/projects';
 
 interface ProjectCardProps {
   project: Project;
+  isPrimary?: boolean;
   isExpanded: boolean;
   onToggle: () => void;
 }
@@ -21,7 +22,12 @@ interface ProjectCardProps {
 function getProjectIcon(category: string) {
   const value = category.toLowerCase();
 
-  if (value.includes('machine learning')) return BrainCircuit;
+  if (
+    value.includes('machine learning') ||
+    value.includes('data science')
+  ) {
+    return BrainCircuit;
+  }
 
   if (
     value.includes('analysis') ||
@@ -35,6 +41,7 @@ function getProjectIcon(category: string) {
 
 export default function ProjectCard({
   project,
+  isPrimary = false,
   isExpanded,
   onToggle,
 }: ProjectCardProps) {
@@ -47,33 +54,88 @@ export default function ProjectCard({
   return (
     <article
       data-reveal
-      className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-surface-card transition-all duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-xl hover:shadow-accent/5"
+      className={`group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface-card transition-all duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-xl hover:shadow-accent/5 ${
+        isPrimary ? 'ring-1 ring-accent/20' : ''
+      }`}
     >
       <div className="h-1 w-full bg-gradient-to-r from-accent via-accent/50 to-teal-400/60" />
 
-      <div className="flex flex-1 flex-col p-4 sm:p-5">
-        <div className="mb-4 flex items-start justify-between gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-accent/15 bg-accent/5 text-accent">
-            <ProjectIcon size={20} strokeWidth={1.7} />
+      <div
+        className={`flex flex-1 flex-col ${
+          isPrimary ? 'p-5 sm:p-7' : 'p-4 sm:p-5'
+        }`}
+      >
+        {/* Main Project Information */}
+        <div
+          className={
+            isPrimary
+              ? 'grid gap-6 lg:grid-cols-[1.5fr_1fr] lg:items-center'
+              : ''
+          }
+        >
+          <div>
+            <div className="mb-4 flex items-start justify-between gap-3">
+              <div
+                className={`flex shrink-0 items-center justify-center rounded-xl border border-accent/15 bg-accent/5 text-accent ${
+                  isPrimary ? 'h-12 w-12' : 'h-10 w-10'
+                }`}
+              >
+                <ProjectIcon
+                  size={isPrimary ? 23 : 20}
+                  strokeWidth={1.7}
+                />
+              </div>
+
+              <span className="max-w-[70%] rounded-full bg-emerald-500/10 px-2.5 py-1 text-[11px] font-medium leading-4 text-emerald-700 dark:text-emerald-400">
+                {project.status}
+              </span>
+            </div>
+
+            <p className="mb-2 font-mono text-[11px] font-medium uppercase tracking-wider text-accent">
+              {project.category}
+            </p>
+
+            <h3
+              className={`mb-3 font-bold leading-snug text-content transition-colors group-hover:text-accent ${
+                isPrimary
+                  ? 'text-xl sm:text-2xl'
+                  : 'text-lg'
+              }`}
+            >
+              {project.title}
+            </h3>
+
+            <p
+              className={`mb-4 text-sm leading-6 text-content-muted ${
+                isPrimary ? 'max-w-2xl' : 'leading-5'
+              }`}
+            >
+              {project.description}
+            </p>
           </div>
 
-          <span className="max-w-[70%] rounded-full bg-emerald-500/10 px-2.5 py-1 text-[11px] font-medium leading-4 text-emerald-700 dark:text-emerald-400">
-            {project.status}
-          </span>
+          {/* Primary Project Statistics */}
+          {isPrimary && project.stats && project.stats.length > 0 && (
+            <div className="grid grid-cols-3 gap-2 sm:gap-3">
+              {project.stats.map((stat) => (
+                <div
+                  key={stat.label}
+                  className="flex flex-col justify-center rounded-xl border border-border bg-surface-alt p-3 sm:p-4"
+                >
+                  <span className="text-xl font-bold tracking-tight text-accent sm:text-2xl">
+                    {stat.value}
+                  </span>
+
+                  <span className="mt-1 text-[11px] leading-4 text-content-muted sm:text-xs">
+                    {stat.label}
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
 
-        <p className="mb-2 font-mono text-[11px] font-medium uppercase tracking-wider text-accent">
-          {project.category}
-        </p>
-
-        <h3 className="mb-3 text-lg font-bold leading-snug text-content transition-colors group-hover:text-accent">
-          {project.title}
-        </h3>
-
-        <p className="mb-4 text-sm leading-5 text-content-muted">
-          {project.description}
-        </p>
-
+        {/* Project Actions */}
         <div className="mt-auto border-t border-border/70 pt-3">
           <button
             type="button"
@@ -124,14 +186,15 @@ export default function ProjectCard({
           )}
         </div>
 
+        {/* Expandable Details */}
         <div
           id={detailsId}
           aria-hidden={!isExpanded}
           className={`grid overflow-hidden transition-[grid-template-rows,opacity] duration-500 ease-in-out ${
-  isExpanded
-    ? 'grid-rows-[1fr] opacity-100'
-    : 'grid-rows-[0fr] opacity-0'
-}`}
+            isExpanded
+              ? 'grid-rows-[1fr] opacity-100'
+              : 'grid-rows-[0fr] opacity-0'
+          }`}
         >
           <div className="min-h-0 overflow-hidden">
             <div className="border-t border-border/70 pt-4">
