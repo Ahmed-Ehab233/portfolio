@@ -120,13 +120,13 @@ export default function ProjectCard({
               {project.stats.map((stat) => (
                 <div
                   key={stat.label}
-                  className="flex flex-col justify-center rounded-xl border border-border bg-surface-alt p-3 sm:p-4"
+                  className="group/stat flex flex-col justify-center rounded-xl border border-border bg-surface-alt/70 p-2.5 transition-all duration-300 hover:-translate-y-1 hover:border-accent/40 hover:bg-accent/5 hover:shadow-lg hover:shadow-accent/10 sm:p-3"
                 >
-                  <span className="text-xl font-bold tracking-tight text-accent sm:text-2xl">
+                  <span className="text-lg font-bold tracking-tight text-accent sm:text-xl">
                     {stat.value}
                   </span>
 
-                  <span className="mt-1 text-[11px] leading-4 text-content-muted sm:text-xs">
+                  <span className="mt-1 text-[10px] leading-4 text-content-muted sm:text-[11px]">
                     {stat.label}
                   </span>
                 </div>
