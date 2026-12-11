@@ -12,7 +12,7 @@ export default function Projects() {
   const handleToggle = (title: string) => {
     setExpandedProject((current) => (current === title ? null : title));
   };
-  
+
   return (
     <section
       id="projects"
@@ -21,18 +21,23 @@ export default function Projects() {
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          title="Featured Projects"
-          subtitle="Applying what I learn through projects in machine learning, data analytics, and database systems."
+          title="Projects"
+          subtitle="Applying what I learn through practical projects in data science, data engineering, and analytics."
         />
 
-        <div className="grid grid-cols-1 items-start gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {projects.map((project) => (
-            <ProjectCard
+        <div className="grid grid-cols-1 items-start gap-6 md:grid-cols-2">
+          {projects.map((project, index) => (
+            <div
               key={project.title}
-              project={project}
-              isExpanded={expandedProject === project.title}
-              onToggle={() => handleToggle(project.title)}
-            />
+              className={index === 0 ? 'md:col-span-2' : ''}
+            >
+              <ProjectCard
+                project={project}
+                isPrimary={index === 0}
+                isExpanded={expandedProject === project.title}
+                onToggle={() => handleToggle(project.title)}
+              />
+            </div>
           ))}
         </div>
       </div>
