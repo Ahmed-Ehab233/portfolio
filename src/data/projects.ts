@@ -19,13 +19,9 @@ export const projects: Project[] = [
   description:
     'An end-to-end telecom market intelligence platform that integrates Google Play reviews, telecom offers, and customer survey data to provide unified insights into the Egyptian telecom market. The project combines a cloud-based data lake, an ETL pipeline, a PostgreSQL data warehouse, and AI-powered capabilities for customer feedback analysis, semantic review retrieval, and personalized offer recommendations.',
   highlights: [
-    'Integrating 617K+ Google Play reviews, 306 telecom offers, and 129 customer survey responses across Vodafone, Orange, WE, and e&',
-    'Building a Bronze-to-Silver ETL pipeline using Python, Pandas, Apache Airflow, and Azure Blob Storage',
-    'Designing a Galaxy (Fact Constellation) data warehouse in Azure PostgreSQL with 10 dimension tables, 5 fact tables, and 15 Gold SQL views',
-    'Implementing RAG-based semantic review retrieval using multilingual E5 embeddings, pgvector, and Groq LLM',
-    'Developing a hybrid recommendation system combining rule-based filtering and multi-factor offer ranking',
-    'Integrating an AI assistant with function calling for review search and telecom offer recommendations',
-    'Building a Streamlit application with six interactive dashboard modules'
+    'Building a Bronze-to-Silver ETL pipeline using Python, Pandas, Apache Airflow, and Azure Blob Storage, integrating 617K+ reviews, 306 telecom offers, and 129 customer survey responses',
+  'Designing a Galaxy-schema data warehouse in Azure PostgreSQL with 10 dimension tables, 5 fact tables, and 15 Gold SQL views',
+  'Developing AI-powered capabilities including RAG-based review retrieval, hybrid telecom offer recommendations, and an LLM assistant with function calling'
   ],
   technologies: [
     'Python',
@@ -48,6 +44,7 @@ export const projects: Project[] = [
     'Selenium',
     'Web Scraping'
   ],
+    github: 'https://github.com/mostafaabdelkader1045/TeleScope'
   collaborationNote:
     'Developed collaboratively as part of the DEPI Data Engineering track.'
 },
