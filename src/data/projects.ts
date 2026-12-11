@@ -20,8 +20,9 @@ export const projects: Project[] = [
   title: 'TeleScope.ai — Egyptian Telecom Market Intelligence',
   category: 'Data Engineering & AI',
   status: 'Completed DEPI team project',
-  description:
-    'An end-to-end telecom market intelligence platform that integrates Google Play reviews, telecom offers, and customer survey data to provide unified insights into the Egyptian telecom market. The project combines a cloud-based data lake, an ETL pipeline, a PostgreSQL data warehouse, and AI-powered capabilities for customer feedback analysis, semantic review retrieval, and personalized offer recommendations.',
+  
+description:
+  'An end-to-end telecom market intelligence platform that integrates Google Play reviews, telecom offers, and customer survey data across four Egyptian telecom providers. It combines a cloud-based data lake and an automated Bronze-to-Silver ETL pipeline with a Galaxy-schema PostgreSQL data warehouse. The platform also delivers AI-powered capabilities, including semantic review retrieval, hybrid offer recommendations, and a conversational AI assistant, through an interactive Streamlit application.',
   highlights: [
     'Building a Bronze-to-Silver ETL pipeline using Python, Pandas, Apache Airflow, and Azure Blob Storage, integrating 617K+ reviews, 306 telecom offers, and 129 customer survey responses',
   'Designing a Galaxy-schema data warehouse in Azure PostgreSQL with 10 dimension tables, 5 fact tables, and 15 Gold SQL views',
