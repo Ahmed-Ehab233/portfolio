@@ -44,7 +44,7 @@ export const projects: Project[] = [
     'Selenium',
     'Web Scraping'
   ],
-    github: 'https://github.com/mostafaabdelkader1045/TeleScope'
+    github: 'https://github.com/mostafaabdelkader1045/TeleScope',
   collaborationNote:
     'Developed collaboratively as part of the DEPI Data Engineering track.'
 },
