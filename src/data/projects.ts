@@ -6,6 +6,10 @@ export interface Project {
   description: string;
   highlights?: string[];
   technologies: string[];
+  stats?: {
+    value: string;
+    label: string;
+  }[];
   linkedin?: string;
   github?: string;
   collaborationNote?: string;
@@ -44,6 +48,12 @@ export const projects: Project[] = [
     'Selenium',
     'Web Scraping'
   ],
+    stats: [
+      { value: '617K+', label: 'Reviews' },
+      { value: '15', label: 'Gold Views' },
+      { value: '6', label: 'App Modules' },
+    ],
+
     github: 'https://github.com/mostafaabdelkader1045/TeleScope',
   collaborationNote:
     'Developed collaboratively as part of the DEPI Data Engineering track.'
