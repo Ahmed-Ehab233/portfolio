@@ -116,54 +116,5 @@ description:
     collaborationNote:
       'Focused on answering business questions and communicating insights, not just presenting charts.',
   },
-  {
-    title: 'Hotel Bookings System',
-    category: 'Database',
-    status: 'Completed academic / team project',
-    description:
-      'A hotel reservation and service-management system built as a team project. It combines a relational MySQL database, a web interface, and a PHP backend to support customer bookings and service orders alongside administrative management.',
-    highlights: [
-      'Designing an ERD and relational database schema',
-      'Supporting customer registration, room booking, and cancellations',
-      'Managing service orders and customer requests',
-      'Providing administrative management of bookings, customers, and rooms',
-    ],
-    technologies: [
-      'MySQL',
-      'SQL',
-      'PHP',
-      'HTML',
-      'CSS',
-      'JavaScript',
-      'Database Design',
-    ],
-    linkedin: 'https://lnkd.in/p/egQNgUhD',
-    github: '',
-    collaborationNote:
-      'Built collaboratively as part of a university team project.',
-  },
-  {
-    title: 'Employees Data Analysis Dashboard',
-    category: 'Data Analytics / Business Intelligence',
-    status: 'Completed project',
-    description:
-      'An employee data analysis dashboard presenting workforce metrics across departments, locations, job titles, experience levels, salaries, gender, and education. The dashboard combines key performance indicators, interactive filters, and visualizations to explore workforce distribution and salary-related patterns.',
-    highlights: [
-      'Summarizing workforce metrics through KPI cards',
-      'Comparing employee distribution across departments and locations',
-      'Exploring salary patterns across experience levels',
-      'Visualizing workforce demographics and education levels',
-      'Using interactive filters to explore employee data',
-    ],
-    technologies: [
-      'Excel',
-      'Data Visualization',
-      'Dashboard Design',
-      'KPI Design',
-    ],
-    linkedin: 'https://lnkd.in/p/eekAMsgM'
-  },
   
-
-
 ];
