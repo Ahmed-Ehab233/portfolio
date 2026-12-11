@@ -69,7 +69,7 @@ export default function ProjectCard({
         <div
           className={
             isPrimary
-              ? "grid gap-5 lg:grid-cols-[minmax(0,1fr)_130px] lg:items-center"
+              ? "grid gap-5 lg:grid-cols-[minmax(0,1fr)_145px] lg:items-stretch"
               : ''
           }
         >
@@ -85,10 +85,6 @@ export default function ProjectCard({
                   strokeWidth={1.7}
                 />
               </div>
-
-              <span className="max-w-[70%] rounded-full bg-emerald-500/10 px-2.5 py-1 text-[11px] font-medium leading-4 text-emerald-700 dark:text-emerald-400">
-                {project.status}
-              </span>
             </div>
 
             <p className="mb-2 font-mono text-[11px] font-medium uppercase tracking-wider text-accent">
@@ -117,6 +113,11 @@ export default function ProjectCard({
           {/* Primary Project Statistics */}
           {isPrimary && project.stats && project.stats.length > 0 && (
             <div className="flex flex-col gap-2">
+          
+              <span className="self-start rounded-full bg-emerald-500/10 px-2.5 py-1 text-[11px] font-medium text-emerald-700 dark:text-emerald-400">
+                {project.status}
+              </span>
+          
               {project.stats.map((stat) => (
                 <div
                   key={stat.label}
