@@ -69,11 +69,12 @@ export default function ProjectCard({
         <div
           className={
             isPrimary
-              ? "grid gap-5 lg:grid-cols-[minmax(0,1fr)_145px] lg:items-stretch"
+              ? "grid gap-3 lg:grid-cols-[minmax(0,1fr)_112px] lg:items-stretch"
               : ''
           }
         >
           <div>
+            
             <div className="mb-4 flex items-start justify-between gap-3">
               <div
                 className={`flex shrink-0 items-center justify-center rounded-xl border border-accent/15 bg-accent/5 text-accent ${
@@ -85,6 +86,12 @@ export default function ProjectCard({
                   strokeWidth={1.7}
                 />
               </div>
+            
+              {!isPrimary && (
+                <span className="max-w-[70%] rounded-full bg-emerald-500/10 px-2.5 py-1 text-[11px] font-medium leading-4 text-emerald-700 dark:text-emerald-400">
+                  {project.status}
+                </span>
+              )}
             </div>
 
             <p className="mb-2 font-mono text-[11px] font-medium uppercase tracking-wider text-accent">
