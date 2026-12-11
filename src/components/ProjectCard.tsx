@@ -110,7 +110,7 @@ export default function ProjectCard({
 
             <p
               className={`mb-4 text-sm leading-6 text-content-muted ${
-                isPrimary ? 'max-w-2xl' : 'leading-5'
+                isPrimary ? 'w-full max-w-none' : 'leading-5'
               }`}
             >
               {project.description}
