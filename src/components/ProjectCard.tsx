@@ -69,7 +69,7 @@ export default function ProjectCard({
         <div
           className={
             isPrimary
-              ? 'grid gap-6 lg:grid-cols-[1.5fr_1fr] lg:items-center'
+              ? "grid gap-5 lg:grid-cols-[minmax(0,1fr)_130px] lg:items-center"
               : ''
           }
         >
@@ -116,17 +116,17 @@ export default function ProjectCard({
 
           {/* Primary Project Statistics */}
           {isPrimary && project.stats && project.stats.length > 0 && (
-            <div className="grid grid-cols-3 gap-2 sm:gap-3">
+            <div className="flex flex-col gap-2">
               {project.stats.map((stat) => (
                 <div
                   key={stat.label}
-                  className="group/stat flex flex-col justify-center rounded-xl border border-border bg-surface-alt/70 p-2.5 transition-all duration-300 hover:-translate-y-1 hover:border-accent/40 hover:bg-accent/5 hover:shadow-lg hover:shadow-accent/10 sm:p-3"
+                  className="flex flex-col justify-center rounded-lg border border-border bg-surface-alt/70 p-2 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/50 hover:bg-accent/5 hover:shadow-md hover:shadow-accent/10"
                 >
-                  <span className="text-lg font-bold tracking-tight text-accent sm:text-xl">
+                  <span className="text-base font-bold tracking-tight text-accent">
                     {stat.value}
                   </span>
-
-                  <span className="mt-1 text-[10px] leading-4 text-content-muted sm:text-[11px]">
+                  
+                  <span className="text-[10px] leading-4 text-content-muted">
                     {stat.label}
                   </span>
                 </div>
