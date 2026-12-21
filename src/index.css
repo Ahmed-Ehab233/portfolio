@@ -222,6 +222,43 @@ samp {
     heroBarFloat 2.6s ease-in-out infinite;
 }
 
+/* Gears — slow, opposite rotation. Speeds are inversely proportional to the
+   tooth count (12 vs 8) so the two gears look meshed. */
+@keyframes heroGearSpin {
+  to { transform: rotate(360deg); }
+}
+
+.hero-gear {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.hero-gear-cw {
+  animation: heroGearSpin 36s linear infinite;
+}
+
+.hero-gear-ccw {
+  animation: heroGearSpin 24s linear infinite reverse;
+}
+
+/* Pipeline — dashed connectors flow forward, packets travel source -> storage */
+.hero-pipe-flow {
+  stroke-dasharray: 4 6;
+  animation: dataFlowDash 1.5s linear infinite reverse;
+}
+
+@keyframes heroPacket {
+  0%   { transform: translateX(0);     opacity: 0; }
+  10%  { transform: translateX(14px);  opacity: 1; }
+  90%  { transform: translateX(156px); opacity: 1; }
+  100% { transform: translateX(166px); opacity: 0; }
+}
+
+.hero-packet {
+  opacity: 0;
+  animation: heroPacket 3.9s ease-in-out infinite;
+}
+
 
 /* ==========================================================================
    Reduced motion — disable animations for users who prefer it
