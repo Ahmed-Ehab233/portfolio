@@ -10,6 +10,25 @@
 // - All animations are disabled under prefers-reduced-motion (handled in index.css).
 // - Elements are progressively hidden on smaller screens to reduce visual clutter.
 
+// Builds an outlined gear path (trapezoid teeth) centred on (0,0).
+function gearPath(teeth: number, rOuter: number, rInner: number): string {
+  const step = (Math.PI * 2) / teeth;
+  const pt = (r: number, a: number) =>
+    `${(Math.cos(a) * r).toFixed(2)},${(Math.sin(a) * r).toFixed(2)}`;
+  let d = '';
+  for (let i = 0; i < teeth; i++) {
+    const a = i * step;
+    d += `${i === 0 ? 'M' : 'L'}${pt(rInner, a)} `;
+    d += `L${pt(rOuter, a + step * 0.18)} `;
+    d += `L${pt(rOuter, a + step * 0.42)} `;
+    d += `L${pt(rInner, a + step * 0.6)} `;
+  }
+  return d + 'Z';
+}
+
+const GEAR_BIG = gearPath(12, 40, 33);
+const GEAR_SMALL = gearPath(8, 27, 20.5);
+
 export default function HeroDataVisuals() {
   return (
     <div
@@ -130,6 +149,49 @@ export default function HeroDataVisuals() {
           <div className="h-1 w-1 rounded-full bg-accent hero-node-pulse" style={{ animationDelay: '0.2s' }} />
         </div>
       </div>
+
+            {/* Mid-left: Two meshing gears spinning in opposite directions */}
+      <svg
+        className="absolute left-4 top-1/2 -translate-y-1/2 w-44 h-32 opacity-25 hidden xl:block"
+        viewBox="0 0 160 120"
+        fill="none"
+      >
+        <g transform="translate(50 75)">
+          <g className="hero-gear hero-gear-cw">
+            <path d={GEAR_BIG} stroke="rgb(var(--color-accent))" strokeWidth="1.5" strokeLinejoin="round" />
+            <circle r="12" stroke="rgb(var(--color-accent))" strokeWidth="1.2" />
+            <circle r="3" fill="rgb(var(--color-accent))" />
+          </g>
+        </g>
+        <g transform="translate(99 40)">
+          <g className="hero-gear hero-gear-ccw">
+            <path d={GEAR_SMALL} stroke="rgb(var(--color-accent))" strokeWidth="1.5" strokeLinejoin="round" />
+            <circle r="8" stroke="rgb(var(--color-accent))" strokeWidth="1.2" />
+            <circle r="2.5" fill="rgb(var(--color-accent))" />
+          </g>
+        </g>
+      </svg>
+
+      {/* Right side: Mini data pipeline (source -> transform -> storage) */}
+      <svg
+        className="absolute bottom-40 right-4 w-52 h-12 opacity-30 hidden xl:block"
+        viewBox="0 0 200 48"
+        fill="none"
+      >
+        <line x1="22" y1="24" x2="82" y2="24" stroke="rgb(var(--color-accent))" strokeWidth="1" className="hero-pipe-flow" />
+        <line x1="118" y1="24" x2="178" y2="24" stroke="rgb(var(--color-accent))" strokeWidth="1" className="hero-pipe-flow" />
+        <circle cx="12" cy="24" r="9" stroke="rgb(var(--color-accent))" strokeWidth="1.5" />
+        <circle cx="12" cy="24" r="3" fill="rgb(var(--color-accent))" className="hero-node-pulse" />
+        <rect x="82" y="12" width="36" height="24" rx="4" stroke="rgb(var(--color-accent))" strokeWidth="1.5" />
+        <path d="M92,24 H108 M104,20 L108,24 L104,28" stroke="rgb(var(--color-accent))" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+        <ellipse cx="188" cy="15" rx="9" ry="4" stroke="rgb(var(--color-accent))" strokeWidth="1.5" />
+        <path d="M179,15 V33 C179,38 197,38 197,33 V15" stroke="rgb(var(--color-accent))" strokeWidth="1.5" />
+        <path d="M179,24 C179,29 197,29 197,24" stroke="rgb(var(--color-accent))" strokeWidth="1" opacity="0.6" />
+        <circle cx="22" cy="24" r="2" fill="rgb(var(--color-accent))" className="hero-packet" />
+        <circle cx="22" cy="24" r="2" fill="rgb(var(--color-accent))" className="hero-packet" style={{ animationDelay: '1.3s' }} />
+        <circle cx="22" cy="24" r="2" fill="rgb(var(--color-accent))" className="hero-packet" style={{ animationDelay: '2.6s' }} />
+      </svg>
+      
     </div>
   );
 }
