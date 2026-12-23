@@ -244,12 +244,13 @@ samp {
 /* Hero pipeline (Sources -> Storage -> Transform -> Serve).
    Only shown on wide AND tall screens so it never collides with the content. */
 .hero-pipeline {
-  display: none;
+  display: block;
+  opacity: 0.18;
 }
 
-@media (min-width: 1024px) and (min-height: 800px) {
+@media (max-width: 767px) {
   .hero-pipeline {
-    display: block;
+    display: none;
   }
 }
 
