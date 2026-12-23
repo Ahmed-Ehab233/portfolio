@@ -28,6 +28,7 @@ function gearPath(teeth: number, rOuter: number, rInner: number): string {
 
 const GEAR_BIG = gearPath(12, 40, 33);
 const GEAR_SMALL = gearPath(8, 27, 20.5);
+const GEAR_MINI = gearPath(8, 18, 14.5);
 
 export default function HeroDataVisuals() {
   return (
@@ -172,24 +173,102 @@ export default function HeroDataVisuals() {
         </g>
       </svg>
 
-      {/* Right side: Mini data pipeline (source -> transform -> storage) */}
+            {/* Bottom-centre: Sources -> Storage -> Transform -> Serve (ML / AI / Dashboard) */}
       <svg
-        className="absolute bottom-40 right-4 w-52 h-12 opacity-30 hidden xl:block"
-        viewBox="0 0 200 48"
+        className="hero-pipeline absolute bottom-6 left-1/2 -translate-x-1/2 w-[680px] opacity-60"
+        viewBox="0 0 680 150"
         fill="none"
       >
-        <line x1="22" y1="24" x2="82" y2="24" stroke="rgb(var(--color-accent))" strokeWidth="1" className="hero-pipe-flow" />
-        <line x1="118" y1="24" x2="178" y2="24" stroke="rgb(var(--color-accent))" strokeWidth="1" className="hero-pipe-flow" />
-        <circle cx="12" cy="24" r="9" stroke="rgb(var(--color-accent))" strokeWidth="1.5" />
-        <circle cx="12" cy="24" r="3" fill="rgb(var(--color-accent))" className="hero-node-pulse" />
-        <rect x="82" y="12" width="36" height="24" rx="4" stroke="rgb(var(--color-accent))" strokeWidth="1.5" />
-        <path d="M92,24 H108 M104,20 L108,24 L104,28" stroke="rgb(var(--color-accent))" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
-        <ellipse cx="188" cy="15" rx="9" ry="4" stroke="rgb(var(--color-accent))" strokeWidth="1.5" />
-        <path d="M179,15 V33 C179,38 197,38 197,33 V15" stroke="rgb(var(--color-accent))" strokeWidth="1.5" />
-        <path d="M179,24 C179,29 197,29 197,24" stroke="rgb(var(--color-accent))" strokeWidth="1" opacity="0.6" />
-        <circle cx="22" cy="24" r="2" fill="rgb(var(--color-accent))" className="hero-packet" />
-        <circle cx="22" cy="24" r="2" fill="rgb(var(--color-accent))" className="hero-packet" style={{ animationDelay: '1.3s' }} />
-        <circle cx="22" cy="24" r="2" fill="rgb(var(--color-accent))" className="hero-packet" style={{ animationDelay: '2.6s' }} />
+        {/* Connectors (drawn left -> right so the dashes flow forward) */}
+        {[
+          'M48,22 C85,22 85,62 126,62',
+          'M52,62 H126',
+          'M48,102 C85,102 85,62 126,62',
+          'M172,62 H305',
+          'M375,62 H470 C500,62 500,22 532,22',
+          'M375,62 H532',
+          'M375,62 H470 C500,62 500,102 532,102',
+        ].map((d) => (
+          <path key={d} d={d} stroke="rgb(var(--color-accent))" strokeWidth="1.2" strokeLinecap="round" opacity="0.7" className="hero-pipe-line" />
+        ))}
+
+        {/* Sources: file, API, database */}
+        <g stroke="rgb(var(--color-accent))" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M20,9 H33 L40,16 V35 H20 Z M33,9 V16 H40 M24,23 H36 M24,28 H36" />
+          <ellipse cx="30" cy="95" rx="11" ry="4" />
+          <path d="M19,95 V109 C19,114 41,114 41,109 V95 M19,102 C19,107 41,107 41,102" />
+        </g>
+        <text x="30" y="68" textAnchor="middle" fontSize="18" fill="rgb(var(--color-accent))" style={{ fontFamily: 'var(--font-code)' }}>{'{ }'}</text>
+
+        {/* Storage */}
+        <g stroke="rgb(var(--color-accent))" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+          <ellipse cx="150" cy="44" rx="22" ry="8" />
+          <path d="M128,44 V80 C128,89 172,89 172,80 V44 M128,62 C128,71 172,71 172,62" />
+        </g>
+
+        {/* Transform: gear inside a processing box */}
+        <rect x="305" y="32" width="70" height="60" rx="10" stroke="rgb(var(--color-accent))" strokeWidth="1.5" />
+        <g transform="translate(340 62)">
+          <g className="hero-gear hero-gear-fast">
+            <path d={GEAR_MINI} stroke="rgb(var(--color-accent))" strokeWidth="1.4" strokeLinejoin="round" />
+            <circle r="5" stroke="rgb(var(--color-accent))" strokeWidth="1.2" />
+          </g>
+        </g>
+
+        {/* Serve 1: ML (neural network) */}
+        <g stroke="rgb(var(--color-accent))" strokeWidth="0.8" opacity="0.6">
+          <path d="M538,16 L553,10 M538,16 L553,22 M538,16 L553,34 M538,28 L553,10 M538,28 L553,22 M538,28 L553,34" />
+          <path d="M553,10 L568,16 M553,10 L568,28 M553,22 L568,16 M553,22 L568,28 M553,34 L568,16 M553,34 L568,28" />
+        </g>
+        <g fill="rgb(var(--color-accent))">
+          <circle cx="538" cy="16" r="2.6" /><circle cx="538" cy="28" r="2.6" />
+          <circle cx="553" cy="10" r="2.6" /><circle cx="553" cy="22" r="2.6" /><circle cx="553" cy="34" r="2.6" />
+          <circle cx="568" cy="16" r="2.6" /><circle cx="568" cy="28" r="2.6" />
+        </g>
+
+        {/* Serve 2: AI (sparkles) */}
+        <path d="M550,48 Q552,60 564,62 Q552,64 550,76 Q548,64 536,62 Q548,60 550,48 Z" stroke="rgb(var(--color-accent))" strokeWidth="1.5" strokeLinejoin="round" />
+        <path d="M568,46 Q569,51 574,52 Q569,53 568,58 Q567,53 562,52 Q567,51 568,46 Z" fill="rgb(var(--color-accent))" />
+
+        {/* Serve 3: Dashboard */}
+        <rect x="534" y="88" width="42" height="28" rx="3" stroke="rgb(var(--color-accent))" strokeWidth="1.5" />
+        <path d="M534,94 H576" stroke="rgb(var(--color-accent))" strokeWidth="1.5" />
+        <g fill="rgb(var(--color-accent))">
+          <rect x="541" y="106" width="4" height="6" /><rect x="548" y="101" width="4" height="11" />
+          <rect x="555" y="104" width="4" height="8" /><rect x="562" y="98" width="4" height="14" />
+        </g>
+
+        {/* Output labels */}
+        <g fill="rgb(var(--color-accent))" fontSize="11" style={{ fontFamily: 'var(--font-code)' }}>
+          <text x="592" y="26">ML</text>
+          <text x="592" y="66">AI</text>
+          <text x="592" y="106">Dashboard</text>
+        </g>
+
+        {/* Stage labels */}
+        <g fill="rgb(var(--color-content-subtle))" fontSize="9" letterSpacing="1.5" textAnchor="middle" style={{ fontFamily: 'var(--font-code)' }}>
+          <text x="30" y="142">SOURCES</text>
+          <text x="150" y="142">STORAGE</text>
+          <text x="340" y="142">TRANSFORM</text>
+          <text x="560" y="142">SERVE</text>
+        </g>
+
+        {/* Data packets travelling through the pipeline */}
+        {[
+          ['M48,22 C85,22 85,62 126,62', 2.2, 0],
+          ['M52,62 H126', 2.2, 0.7],
+          ['M48,102 C85,102 85,62 126,62', 2.2, 1.4],
+          ['M172,62 H305', 2.6, 0.4],
+          ['M172,62 H305', 2.6, 1.7],
+          ['M375,62 H470 C500,62 500,22 532,22', 2.6, 0.2],
+          ['M375,62 H532', 2.6, 0.9],
+          ['M375,62 H470 C500,62 500,102 532,102', 2.6, 1.6],
+        ].map(([path, dur, begin], i) => (
+          <circle key={i} r="2.8" fill="rgb(var(--color-accent))" className="hero-pipe-packet" opacity="0">
+            <animateMotion dur={`${dur}s`} begin={`${begin}s`} repeatCount="indefinite" path={path as string} />
+            <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur={`${dur}s`} begin={`${begin}s`} repeatCount="indefinite" />
+          </circle>
+        ))}
       </svg>
       
     </div>
