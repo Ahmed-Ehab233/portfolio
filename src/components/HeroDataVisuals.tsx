@@ -175,7 +175,7 @@ export default function HeroDataVisuals() {
 
             {/* Bottom-centre: Sources -> Storage -> Transform -> Serve (ML / AI / Dashboard) */}
       <svg
-        className="hero-pipeline absolute bottom-6 left-1/2 -translate-x-1/2 w-[680px] opacity-60"
+        className="hero-pipeline absolute bottom-6 left-1/2 -translate-x-1/2 w-[680px] opacity-35"
         viewBox="0 0 680 150"
         fill="none"
       >
@@ -264,7 +264,7 @@ export default function HeroDataVisuals() {
           ['M375,62 H532', 2.6, 0.9],
           ['M375,62 H470 C500,62 500,102 532,102', 2.6, 1.6],
         ].map(([path, dur, begin], i) => (
-          <circle key={i} r="2.8" fill="rgb(var(--color-accent))" className="hero-pipe-packet" opacity="0">
+          <circle key={i} r="2" fill="rgb(var(--color-accent))" className="hero-pipe-packet" opacity="0">
             <animateMotion dur={`${dur}s`} begin={`${begin}s`} repeatCount="indefinite" path={path as string} />
             <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur={`${dur}s`} begin={`${begin}s`} repeatCount="indefinite" />
           </circle>
