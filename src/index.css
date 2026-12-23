@@ -245,7 +245,8 @@ samp {
    Only shown on wide AND tall screens so it never collides with the content. */
 .hero-pipeline {
   display: block;
-  opacity: 0.18;
+  opacity: 0.30;
+  width: 560px;
 }
 
 @media (max-width: 767px) {
