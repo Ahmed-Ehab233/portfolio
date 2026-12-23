@@ -241,22 +241,37 @@ samp {
   animation: heroGearSpin 24s linear infinite reverse;
 }
 
-/* Pipeline — dashed connectors flow forward, packets travel source -> storage */
-.hero-pipe-flow {
+/* Hero pipeline (Sources -> Storage -> Transform -> Serve).
+   Only shown on wide AND tall screens so it never collides with the content. */
+.hero-pipeline {
+  display: none;
+}
+
+@media (min-width: 1024px) and (min-height: 800px) {
+  .hero-pipeline {
+    display: block;
+  }
+}
+
+/* Dashed connectors flow in the direction the path is drawn */
+@keyframes dataFlowDash {
+  to { stroke-dashoffset: -30; }
+}
+
+.hero-pipe-line {
   stroke-dasharray: 4 6;
-  animation: dataFlowDash 1.5s linear infinite reverse;
+  animation: dataFlowDash 1.5s linear infinite;
 }
 
-@keyframes heroPacket {
-  0%   { transform: translateX(0);     opacity: 0; }
-  10%  { transform: translateX(14px);  opacity: 1; }
-  90%  { transform: translateX(156px); opacity: 1; }
-  100% { transform: translateX(166px); opacity: 0; }
+/* Small gear inside the Transform stage */
+.hero-gear-fast {
+  animation: heroGearSpin 10s linear infinite;
 }
 
-.hero-packet {
-  opacity: 0;
-  animation: heroPacket 3.9s ease-in-out infinite;
+@media (prefers-reduced-motion: reduce) {
+  .hero-pipe-packet {
+    display: none;
+  }
 }
 
 
