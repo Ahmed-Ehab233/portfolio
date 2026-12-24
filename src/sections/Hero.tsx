@@ -87,18 +87,18 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Scroll indicator */}
-        <div className="text-center mt-12">
+        
+      </div>
+
+          {/* Centered Scroll Indicator */}
           <button
             onClick={scrollToAbout}
-            className="inline-flex items-center gap-2 text-sm font-medium text-content-subtle hover:text-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-md"
+            className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 text-content-subtle hover:text-accent transition-colors"
             aria-label="Scroll to About section"
           >
-            <ArrowDown size={16} className="animate-bounce" />
+            <ArrowDown size={19} className="animate-bounce" />
           </button>
-        </div>
-
-      </div>
+      
     </section>
   );
 }
