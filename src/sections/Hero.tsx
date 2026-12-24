@@ -25,7 +25,7 @@ export default function Hero() {
       ref={ref}
       className="relative min-h-screen flex items-center justify-center bg-surface-alt bg-dot-grid pt-16 pb-12 overflow-hidden"
     >
-      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div className="hero-content-container relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
 
         <div className="flex flex-col lg:flex-row items-center justify-center gap-12 lg:gap-20">
 
