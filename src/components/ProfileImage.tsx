@@ -1,46 +1,104 @@
 
-import { User } from 'lucide-react';
+import {
+  Code2,
+  Database,
+  Sparkles,
+  User,
+  Workflow,
+  type LucideIcon,
+} from 'lucide-react';
 import { personal } from '@/data/personal';
 
 const profileImageUrl = `${import.meta.env.BASE_URL}profile.jpg`;
 
+type TechBadgeProps = {
+  label: string;
+  icon: LucideIcon;
+  color: string;
+  position: string;
+  delay: string;
+};
+
+function TechBadge({
+  label,
+  icon: Icon,
+  color,
+  position,
+  delay,
+}: TechBadgeProps) {
+  return (
+    <div
+      className={`hero-tech-badge ${position}`}
+      style={{ animationDelay: delay }}
+      title={label}
+      role="img"
+      aria-label={label}
+    >
+      <Icon
+        className={color}
+        size={21}
+        strokeWidth={2}
+        aria-hidden="true"
+      />
+      <span>{label}</span>
+    </div>
+  );
+}
+
 export default function ProfileImage() {
   return (
-    <div className="relative flex-shrink-0">
-      {/* Soft background glow */}
-      <div className="absolute -inset-4 rounded-[2.5rem] bg-accent/10 blur-2xl" />
+    <div className="hero-profile relative mx-auto flex-shrink-0">
 
-      {/* Main portrait frame */}
-      <div className="relative rounded-[2rem] p-[2px] bg-gradient-to-br from-accent/80 via-accent/30 to-teal-400/60 shadow-xl">
-        <div className="relative h-56 w-44 sm:h-64 sm:w-52 lg:h-80 lg:w-64 overflow-hidden rounded-[calc(2rem-2px)] bg-surface-alt">
-          {profileImageUrl ? (
-            <img
-              src={profileImageUrl}
-              alt={personal.name}
-              className="h-full w-full object-cover"
-            />
-          ) : (
-            <div className="flex h-full w-full flex-col items-center justify-center gap-3 text-content-subtle">
-              <User size={64} strokeWidth={1.2} />
-              <span className="text-xs">Add your photo</span>
-            </div>
-          )}
+      {/* Soft glow behind the portrait */}
+      <div className="absolute -inset-7 rounded-[2.5rem] bg-accent/15 blur-3xl" />
 
-          {/* Subtle bottom overlay */}
-          <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/10 to-transparent" />
+      {/* Main portrait card */}
+      <div className="relative rounded-[2rem] bg-gradient-to-br from-accent via-accent/45 to-teal-400/70 p-[2px] shadow-2xl">
+        <div className="relative h-56 w-44 overflow-hidden rounded-[calc(2rem-2px)] bg-surface-alt sm:h-64 sm:w-52 lg:h-80 lg:w-64">
+
+          <img
+            src={profileImageUrl}
+            alt={personal.name}
+            className="h-full w-full object-cover"
+          />
+
+          <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/20 to-transparent" />
         </div>
       </div>
 
-      {/* Minimal geometric accents */}
-      <div className="absolute -right-3 top-8 flex h-8 w-8 items-center justify-center rounded-xl border border-accent/30 bg-surface shadow-sm">
-        <div className="flex items-end gap-0.5">
-          <span className="h-2 w-1 rounded-sm bg-accent/60" />
-          <span className="h-4 w-1 rounded-sm bg-accent" />
-          <span className="h-3 w-1 rounded-sm bg-teal-400" />
-        </div>
-      </div>
+      {/* Floating technology badges */}
 
-      <div className="absolute -bottom-2 -left-3 h-4 w-4 rounded-full border-[3px] border-surface bg-accent" />
+      <TechBadge
+        label="Airflow"
+        icon={Workflow}
+        color="text-sky-400"
+        position="hero-tech-airflow"
+        delay="0s"
+      />
+
+      <TechBadge
+        label="Python"
+        icon={Code2}
+        color="text-amber-400"
+        position="hero-tech-python"
+        delay="0.8s"
+      />
+
+      <TechBadge
+        label="SQL"
+        icon={Database}
+        color="text-blue-400"
+        position="hero-tech-sql"
+        delay="1.35s"
+      />
+
+      <TechBadge
+        label="Spark"
+        icon={Sparkles}
+        color="text-orange-400"
+        position="hero-tech-spark"
+        delay="0.45s"
+      />
     </div>
   );
 }
