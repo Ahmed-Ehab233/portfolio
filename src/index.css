@@ -136,143 +136,141 @@ samp {
 }
 
 
-/* ==========================================================================
-   Hero data-visual animations
-   Initial drawing followed by subtle continuous motion.
-   ========================================================================== */
 
-/* Draw each chart line on entry */
-@keyframes heroLineTrace {
-  from {
-    stroke-dashoffset: var(--hero-dash, 280);
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
+/* =========================================
+   Hero Profile - Floating Technology Badges
+   ========================================= */
 
-/* Gentle breathing after the line has been drawn */
-
-@keyframes heroLineBreath {
+@keyframes heroTechFloat {
   0%, 100% {
-    opacity: 0.5;
+    transform: translate3d(0, 0, 0);
   }
+
   50% {
-    opacity: 1;
+    transform: translate3d(0, -8px, 0);
   }
 }
 
-.hero-line-trace {
-  animation:
-    heroLineTrace 3s ease-out forwards,
-    heroLineBreath 3.8s ease-in-out 3s infinite;
+.hero-profile {
+  isolation: isolate;
 }
 
-/* Stagger the initial drawing and the breathing animation */
-.hero-line-delay-2 {
-  animation-delay: 0.8s, 3.8s;
+/* Technology badges */
+
+.hero-tech-badge {
+  position: absolute;
+  z-index: 10;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  min-height: 48px;
+  padding: 0 14px;
+
+  border: 1px solid rgb(var(--color-accent) / 0.28);
+  border-radius: 14px;
+
+  background: rgb(8 17 32 / 0.96);
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  box-shadow:
+    0 8px 24px rgb(0 0 0 / 0.28),
+    0 0 18px rgb(var(--color-accent) / 0.08);
+
+  color: rgb(241 245 249);
+
+  font-size: 13px;
+  font-weight: 650;
+  white-space: nowrap;
+
+  animation: heroTechFloat 4.8s ease-in-out infinite;
+
+  transition:
+    border-color 250ms ease,
+    box-shadow 250ms ease;
+
+  will-change: transform;
 }
 
-.hero-line-delay-3 {
-  animation-delay: 1.2s, 4.2s;
+.hero-tech-badge:hover {
+  border-color: rgb(var(--color-accent) / 0.7);
+
+  box-shadow:
+    0 12px 30px rgb(0 0 0 / 0.32),
+    0 0 24px rgb(var(--color-accent) / 0.2);
+
+  animation-play-state: paused;
 }
 
-/* Nodes gently pulse continuously */
+/* Asymmetric overlapping positions */
 
-@keyframes heroNodePulse {
-  0%, 100% {
-    opacity: 0.35;
-    r: 2.5;
+.hero-tech-airflow {
+  top: 12%;
+  left: -12%;
+}
+
+.hero-tech-python {
+  top: 34%;
+  right: -17%;
+}
+
+.hero-tech-sql {
+  bottom: 25%;
+  left: -16%;
+}
+
+.hero-tech-spark {
+  right: -12%;
+  bottom: 8%;
+}
+
+/* Tablet and mobile */
+
+@media (max-width: 639px) {
+  .hero-tech-badge {
+    min-height: 40px;
+    padding: 0 10px;
+    gap: 6px;
+    border-radius: 11px;
+    font-size: 11px;
   }
-  50% {
-    opacity: 1;
-    r: 3.5;
+
+  .hero-tech-badge svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .hero-tech-airflow {
+    top: 10%;
+    left: -9%;
+  }
+
+  .hero-tech-python {
+    top: 33%;
+    right: -10%;
+  }
+
+  .hero-tech-sql {
+    bottom: 24%;
+    left: -10%;
+  }
+
+  .hero-tech-spark {
+    right: -9%;
+    bottom: 7%;
   }
 }
 
-.hero-node-pulse {
-  animation: heroNodePulse 2.8s ease-in-out infinite;
-}
-
-
-/* Bars grow into position once */
-@keyframes heroBarGrow {
-  from {
-    height: 0;
-  }
-  to {
-    height: var(--hero-bar-h, 30px);
-  }
-}
-
-/* Then subtly breathe without collapsing back to zero */
-@keyframes heroBarFloat {
-  0%, 100% {
-    transform: scaleY(1);
-  }
-  50% {
-    transform: scaleY(0.86);
-  }
-}
-
-.hero-bar-grow {
-  transform-origin: bottom;
-  animation:
-    heroBarGrow 1.2s ease-out forwards,
-    heroBarFloat 2.6s ease-in-out infinite;
-}
-
-/* Gears — slow, opposite rotation. Speeds are inversely proportional to the
-   tooth count (12 vs 8) so the two gears look meshed. */
-@keyframes heroGearSpin {
-  to { transform: rotate(360deg); }
-}
-
-.hero-gear {
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-.hero-gear-cw {
-  animation: heroGearSpin 36s linear infinite;
-}
-
-.hero-gear-ccw {
-  animation: heroGearSpin 24s linear infinite reverse;
-}
-
-/* Hero pipeline (Sources -> Storage -> Transform -> Serve).
-   Only shown on wide AND tall screens so it never collides with the content. */
-.hero-pipeline {
-  display: block;
-  opacity: 0.30;
-  width: 560px;
-}
-
-@media (max-width: 767px) {
-  .hero-pipeline {
-    display: none;
-  }
-}
-
-/* Dashed connectors flow in the direction the path is drawn */
-@keyframes dataFlowDash {
-  to { stroke-dashoffset: -30; }
-}
-
-.hero-pipe-line {
-  stroke-dasharray: 4 6;
-  animation: dataFlowDash 1.5s linear infinite;
-}
-
-/* Small gear inside the Transform stage */
-.hero-gear-fast {
-  animation: heroGearSpin 10s linear infinite;
-}
+/* Reduced motion accessibility */
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-pipe-packet {
-    display: none;
+  .hero-tech-badge {
+    animation: none;
+    will-change: auto;
   }
 }
 
