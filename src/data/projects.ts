@@ -12,6 +12,7 @@ export interface Project {
   }[];
   linkedin?: string;
   github?: string;
+  liveDemo?: string;
   collaborationNote?: string;
 }
 
@@ -56,6 +57,7 @@ description:
     ],
 
     github: 'https://github.com/mostafaabdelkader1045/TeleScope',
+    liveDemo: 'https://telescope-ai.streamlit.app/',
   collaborationNote:
     'Developed collaboratively as part of the DEPI Data Engineering track.'
 },
