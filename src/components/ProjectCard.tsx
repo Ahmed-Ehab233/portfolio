@@ -9,6 +9,7 @@ import {
   CheckCircle2,
   Linkedin,
   Github,
+  ExternalLink,
 } from 'lucide-react';
 import type { Project } from '@/data/projects';
 
@@ -161,7 +162,7 @@ export default function ProjectCard({
             )}
           </button>
 
-          {(project.linkedin || project.github) && (
+          {(project.linkedin || project.github || project.liveDemo) && (
             <div className="mt-3 flex flex-wrap gap-2">
               {project.linkedin && (
                 <a
@@ -187,6 +188,20 @@ export default function ProjectCard({
                 >
                   <Github size={14} />
                   GitHub
+                  <ArrowUpRight size={13} />
+                </a>
+              )}
+
+              {project.liveDemo && (
+                <a
+                  href={project.liveDemo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`View live demo of ${project.title}`}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-accent/40 bg-accent/10 px-2.5 py-1.5 text-[13px] font-semibold text-accent transition-all hover:border-accent hover:bg-accent hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                >
+                  <ExternalLink size={14} />
+                  Live Demo
                   <ArrowUpRight size={13} />
                 </a>
               )}
