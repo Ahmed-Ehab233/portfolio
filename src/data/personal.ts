@@ -18,13 +18,13 @@ export const personal: PersonalInfo = {
   tagline: 'Transforming Raw Data into Actionable Insights & Robust Pipelines',
   resumeUrl: 'https://drive.google.com/file/d/1Sjx9AhNElwsf2YxJSp9Fa9fgTx5ahKM0/view?usp=sharing',
 about: [
-  `I'm a Computer Science and Data Science student at Alexandria University, mainly interested in Data Engineering, with a strong interest in Data Science.
+  "I'm a Computer Science and Data Science student at Alexandria University, mainly interested in Data Engineering, with a strong interest in Data Science.",
 
-I enjoy exploring the technical side of things and learning how different technologies work together. I prefer learning through practice, whether that's experimenting with new tools, building projects, or solving problems along the way.
+  "I enjoy exploring the technical side of things and learning how different technologies work together. I prefer learning through practice, whether that's experimenting with new tools, building projects, or solving problems along the way.",
 
-Through hands-on training and academic projects, I've worked with Python, SQL, ETL pipelines, and data warehouses. I've also explored machine learning and data visualization.
+  "Through hands-on training and academic projects, I've worked with Python, SQL, ETL pipelines, and data warehouses. I've also explored machine learning and data visualization.",
 
-I'm currently looking for internship and freelance opportunities where I can apply what I've learned, gain practical experience, and continue growing.`
+  "I'm currently looking for internship and freelance opportunities where I can apply what I've learned, gain practical experience, and continue growing."
 ],
   careerDirection: [
     'Understand real-world data problems.',
