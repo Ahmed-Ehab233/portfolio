@@ -339,15 +339,20 @@ samp {
     0 0 35px rgba(59, 130, 246, 0.14);
 }
 
+/* Terminal header */
+
 .about-terminal-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: nowrap;
+
   min-height: 46px;
   padding: 0 16px;
+
   background: #1b2d45;
   border-bottom: 1px solid #344a66;
+
   color: #e2e8f0;
 }
 
@@ -361,15 +366,11 @@ samp {
   color: #e2e8f0;
 }
 
-.about-terminal-body {
-  background: #0b1424;
-}
-
 /* Terminal body */
 
 .about-terminal-body {
-  min-height: 280px;
   padding: 24px 26px;
+  min-height: 280px;
 
   background:
     radial-gradient(
@@ -380,16 +381,46 @@ samp {
     #0B1220;
 }
 
-/* Typed text */
+/* 
+   The text area uses CSS Grid.
+   Both text elements occupy the same grid cell.
+   The invisible text reserves the complete height from the beginning.
+*/
+
+.about-terminal-output {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+}
 
 .about-terminal-text {
-  min-height: 170px;
+  grid-area: 1 / 1;
+
+  min-width: 0;
+  margin: 0;
+
   color: #cbd5e1;
+
   font-family: var(--font-code);
   font-size: 14px;
   line-height: 1.55;
+
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+
+/* Invisible full-text placeholder */
+
+.about-terminal-measure {
+  visibility: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Actual animated text */
+
+.about-terminal-animated {
+  min-height: 0;
 }
 
 /* Blinking cursor */
@@ -401,7 +432,6 @@ samp {
   height: 16px;
 
   margin-left: 3px;
-
   vertical-align: -3px;
 
   background: #60A5FA;
@@ -415,9 +445,18 @@ samp {
   }
 }
 
-/* Final prompt */
+/* Final prompt - space is reserved from the beginning */
 
 .about-terminal-prompt {
+  min-height: 20px;
+}
+
+.about-terminal-prompt-hidden {
+  visibility: hidden;
+}
+
+.about-terminal-prompt-visible {
+  visibility: visible;
   animation: aboutPromptAppear 0.4s ease-out both;
 }
 
@@ -463,11 +502,10 @@ samp {
     animation: none;
   }
 
-  .about-terminal-prompt {
+  .about-terminal-prompt-visible {
     animation: none;
   }
 }
-
 
 
 /* ==========================================================================
