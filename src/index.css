@@ -340,8 +340,20 @@ samp {
 }
 
 .about-terminal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  min-height: 46px;
+  padding: 0 16px;
   background: #1b2d45;
   border-bottom: 1px solid #344a66;
+}
+
+.about-terminal-header > div {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
 }
 
 .about-terminal-body {
@@ -367,13 +379,10 @@ samp {
 
 .about-terminal-text {
   min-height: 170px;
-
   color: #CBD5E1;
-
   font-family: var(--font-code);
   font-size: 14px;
-  line-height: 2;
-
+  line-height: 1.55;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
