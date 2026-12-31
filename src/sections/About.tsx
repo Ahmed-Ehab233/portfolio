@@ -116,9 +116,7 @@ export default function About() {
 
               <span className="text-accent font-bold">$</span>
 
-              <span className="text-content font-semibold">
-                cat about.txt
-              </span>
+              <span className="text-content font-semibold">run about.txt</span>
 
             </div>
 
