@@ -77,7 +77,7 @@ export const programs: Program[] = [
       'Normalization',
     ],
     certificateUrl: 'https://lnkd.in/p/eqDFiS-x',
-    certificateImage: 'certificates/database-fundamentals.png',
+    certificateImage: '/certificates/database-fundamentals.png',
   },
   {
     title: 'AI for You',
@@ -96,7 +96,7 @@ export const programs: Program[] = [
       'Responsible AI',
     ],
     certificateUrl: 'https://lnkd.in/p/eJyDcMNh',
-    certificateImage: 'certificates/ai-for-you.png',
+    certificateImage: '/certificates/ai-for-you.png',
   },
   {
     title: 'Data Analyst in Python Track',
@@ -117,7 +117,7 @@ export const programs: Program[] = [
       'Exploratory Data Analysis',
     ],
     certificateUrl: 'https://lnkd.in/p/ez-mScdC',
-    certificateImage: 'certificates/data-analyst-python.png',
+    certificateImage: '/certificates/data-analyst-python.png',
   },
   {
     title: 'Power BI Fundamentals Track',
