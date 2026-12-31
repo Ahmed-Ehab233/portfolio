@@ -309,6 +309,158 @@ samp {
 }
 
 
+
+
+/* =========================================
+   About - Developer Terminal
+   ========================================= */
+
+.about-terminal {
+  overflow: hidden;
+  border: 1px solid #263A56;
+  border-radius: 16px;
+  background: #0B1220;
+
+  box-shadow:
+    0 20px 50px rgb(0 0 0 / 0.12),
+    0 0 25px rgb(var(--color-accent) / 0.05);
+
+  transition:
+    border-color 300ms ease,
+    box-shadow 300ms ease;
+}
+
+.about-terminal:hover {
+  border-color: rgb(var(--color-accent) / 0.45);
+
+  box-shadow:
+    0 24px 55px rgb(0 0 0 / 0.16),
+    0 0 30px rgb(var(--color-accent) / 0.08);
+}
+
+/* Terminal title bar */
+
+.about-terminal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 14px 20px;
+
+  background: #111C2D;
+  border-bottom: 1px solid #263A56;
+
+  color: #E2E8F0;
+}
+
+/* Terminal body */
+
+.about-terminal-body {
+  min-height: 280px;
+  padding: 24px 26px;
+
+  background:
+    radial-gradient(
+      circle at top right,
+      rgb(59 130 246 / 0.06),
+      transparent 45%
+    ),
+    #0B1220;
+}
+
+/* Typed text */
+
+.about-terminal-text {
+  min-height: 170px;
+
+  color: #CBD5E1;
+
+  font-family: var(--font-code);
+  font-size: 14px;
+  line-height: 2;
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Blinking cursor */
+
+.about-terminal-cursor {
+  display: inline-block;
+
+  width: 7px;
+  height: 16px;
+
+  margin-left: 3px;
+
+  vertical-align: -3px;
+
+  background: #60A5FA;
+
+  animation: aboutTerminalBlink 1s steps(2, start) infinite;
+}
+
+@keyframes aboutTerminalBlink {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* Final prompt */
+
+.about-terminal-prompt {
+  animation: aboutPromptAppear 0.4s ease-out both;
+}
+
+@keyframes aboutPromptAppear {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+
+@media (max-width: 639px) {
+  .about-terminal-header {
+    padding: 12px 14px;
+  }
+
+  .about-terminal-body {
+    min-height: 250px;
+    padding: 18px 15px;
+  }
+
+  .about-terminal-text {
+    font-size: 11px;
+    line-height: 1.9;
+  }
+
+  .about-terminal-cursor {
+    width: 6px;
+    height: 13px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .about-terminal-cursor {
+    animation: none;
+  }
+
+  .about-terminal-prompt {
+    animation: none;
+  }
+}
+
+
+
 /* ==========================================================================
    Skills — Neural Node Network styles
    Powers the interactive data-node grid with animated connecting lines.
