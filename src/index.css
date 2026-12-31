@@ -317,13 +317,14 @@ samp {
 
 .about-terminal {
   overflow: hidden;
-  border: 1px solid #263A56;
+  border: 1px solid #3b526f;
   border-radius: 16px;
-  background: #0B1220;
+  background: #0b1424;
 
   box-shadow:
-    0 20px 50px rgb(0 0 0 / 0.12),
-    0 0 25px rgb(var(--color-accent) / 0.05);
+    0 24px 60px rgba(0, 0, 0, 0.35),
+    0 0 0 1px rgba(96, 165, 250, 0.08),
+    0 0 30px rgba(59, 130, 246, 0.10);
 
   transition:
     border-color 300ms ease,
@@ -331,26 +332,20 @@ samp {
 }
 
 .about-terminal:hover {
-  border-color: rgb(var(--color-accent) / 0.45);
+  border-color: #52749b;
 
   box-shadow:
-    0 24px 55px rgb(0 0 0 / 0.16),
-    0 0 30px rgb(var(--color-accent) / 0.08);
+    0 28px 65px rgba(0, 0, 0, 0.4),
+    0 0 35px rgba(59, 130, 246, 0.14);
 }
 
-/* Terminal title bar */
-
 .about-terminal-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  background: #1b2d45;
+  border-bottom: 1px solid #344a66;
+}
 
-  padding: 14px 20px;
-
-  background: #111C2D;
-  border-bottom: 1px solid #263A56;
-
-  color: #E2E8F0;
+.about-terminal-body {
+  background: #0b1424;
 }
 
 /* Terminal body */
