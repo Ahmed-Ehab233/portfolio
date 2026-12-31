@@ -317,7 +317,7 @@ samp {
 
 .about-terminal {
   overflow: hidden;
-  border: 1px solid #3b526f;
+  border: 1px solid #334a66;
   border-radius: 16px;
   background: #0b1424;
 
@@ -348,12 +348,17 @@ samp {
   padding: 0 16px;
   background: #1b2d45;
   border-bottom: 1px solid #344a66;
+  color: #e2e8f0;
 }
 
 .about-terminal-header > div {
   display: flex;
   align-items: center;
   flex-shrink: 0;
+}
+
+.about-terminal-header .font-semibold {
+  color: #e2e8f0;
 }
 
 .about-terminal-body {
@@ -379,7 +384,7 @@ samp {
 
 .about-terminal-text {
   min-height: 170px;
-  color: #CBD5E1;
+  color: #cbd5e1;
   font-family: var(--font-code);
   font-size: 14px;
   line-height: 1.55;
