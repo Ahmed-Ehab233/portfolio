@@ -124,11 +124,11 @@ export default function Certifications() {
                       }}
                     >
                       {course.certificateImage ? (
-                        <div className="flex h-full w-full items-center justify-center bg-white p-3 sm:p-5">
+                        <div className="h-full w-full overflow-hidden">
                           <img
                             src={course.certificateImage}
                             alt={`${course.title} certificate`}
-                            className="h-full w-full object-contain"
+                            className="block h-full w-full object-cover"
                             draggable={false}
                           />
                         </div>
