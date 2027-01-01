@@ -219,12 +219,28 @@ export default function Certifications() {
             </div>
           </div>
 
-          {/* Right: Course Details */}
-          <div
-            key={activeCourse.title}
-            className="min-w-0 animate-[fadeIn_500ms_ease-out]"
-          >
-            <CourseCard course={activeCourse} />
+         {/* Right: Course Details with reserved space */}
+          <div className="course-details-reserved">
+          
+            {/* Hidden copies used only to reserve the maximum required height */}
+            {courses.map((course) => (
+              <div
+                key={`measure-${course.title}`}
+                className="course-details-measure"
+                aria-hidden="true"
+              >
+                <CourseCard course={course} />
+              </div>
+            ))}
+          
+            {/* Visible active course */}
+            <div
+              key={activeCourse.title}
+              className="course-details-visible animate-[fadeIn_500ms_ease-out]"
+            >
+              <CourseCard course={activeCourse} />
+            </div>
+          
           </div>
         </div>
       </div>
