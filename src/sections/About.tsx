@@ -83,7 +83,7 @@ export default function About() {
       if (index >= fullText.length) {
         window.clearInterval(interval);
       }
-    }, 12);
+    }, 30);
 
     return () => window.clearInterval(interval);
   }, [started, fullText]);
