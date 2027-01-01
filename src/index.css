@@ -784,6 +784,43 @@ samp {
   }
 }
 
+
+/* =========================================
+   Certifications - Reserved Details Space
+   ========================================= */
+
+.course-details-reserved {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  min-width: 0;
+}
+
+/* All course descriptions share the same grid area.
+   Their heights determine the maximum reserved height. */
+
+.course-details-measure,
+.course-details-visible {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+/* Invisible measurement layers */
+
+.course-details-measure {
+  visibility: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Visible active course */
+
+.course-details-visible {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
 /* ==========================================================================
    Prevent automatic scroll-position adjustments during project transitions
    ========================================================================== */
