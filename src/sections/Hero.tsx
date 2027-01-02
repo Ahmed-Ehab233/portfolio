@@ -23,11 +23,10 @@ export default function Hero() {
     <section
       id="home"
       ref={ref}
-      className="relative min-h-screen flex items-center justify-center bg-surface-alt bg-dot-grid pt-16 pb-12 overflow-hidden"
+      className="relative min-h-screen flex items-center justify-center bg-surface-alt bg-dot-grid pt-24 pb-16 overflow-hidden"
     >
-      <div className="hero-content-container relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-
-        <div className="flex flex-col lg:flex-row items-center justify-center gap-12 lg:gap-20">
+      <div className="hero-content-container relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 w-full">
+        <div className="flex flex-col lg:flex-row items-center justify-center gap-14 lg:gap-24">
 
           {/* Profile image and floating technologies */}
           <div className="flex-shrink-0" data-reveal>
@@ -35,26 +34,25 @@ export default function Hero() {
           </div>
 
           {/* Hero content */}
-          <div className="text-center lg:text-left flex-1" data-reveal>
+          <div className="text-center lg:text-left flex-1 min-w-0" data-reveal>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-content mb-3">
+            <h1 className="hero-name mb-5">
               {personal.name}
             </h1>
 
-            <p className="text-xl sm:text-2xl text-accent font-medium mb-3">
+            <p className="text-xl sm:text-2xl lg:text-[1.7rem] text-accent font-medium mb-4">
               {personal.headline}
             </p>
 
-            <p className="text-base text-content-subtle mb-5 tracking-wide font-mono">
+            <p className="text-sm sm:text-base text-content-subtle mb-5 tracking-wide font-mono leading-relaxed">
               {personal.tagline}
             </p>
 
-            <p className="text-sm text-content-muted max-w-xl mx-auto lg:mx-0 leading-relaxed mb-8">
+            <p className="text-sm sm:text-base text-content-muted max-w-xl mx-auto lg:mx-0 leading-relaxed mb-9">
               {personal.studyStatus}
             </p>
 
             <div className="flex flex-wrap justify-center lg:justify-start gap-3">
-
               <button
                 onClick={scrollToContact}
                 className="btn-primary inline-flex items-center gap-2"
@@ -82,23 +80,19 @@ export default function Hero() {
                   Resume
                 </button>
               )}
-
             </div>
           </div>
         </div>
-
-        
       </div>
 
-          {/* Centered Scroll Indicator */}
-          <button
-            onClick={scrollToAbout}
-            className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 text-content-subtle hover:text-accent transition-colors"
-            aria-label="Scroll to About section"
-          >
-            <ArrowDown size={19} className="animate-bounce" />
-          </button>
-      
+      {/* Scroll indicator */}
+      <button
+        onClick={scrollToAbout}
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 text-content-subtle hover:text-accent transition-colors"
+        aria-label="Scroll to About section"
+      >
+        <ArrowDown size={19} className="animate-bounce" />
+      </button>
     </section>
   );
 }
