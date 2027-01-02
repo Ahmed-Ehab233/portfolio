@@ -3,7 +3,6 @@ import {
   Code2,
   Database,
   Sparkles,
-  User,
   Workflow,
   type LucideIcon,
 } from 'lucide-react';
@@ -49,25 +48,29 @@ export default function ProfileImage() {
   return (
     <div className="hero-profile relative mx-auto flex-shrink-0">
 
-      {/* Soft glow behind the portrait */}
-      <div className="absolute -inset-7 rounded-[2.5rem] bg-accent/15 blur-3xl" />
+      {/* Soft glow behind the frame */}
+      <div className="absolute -inset-8 rounded-[3rem] bg-accent/15 blur-3xl" />
 
-      {/* Main portrait card */}
-      <div className="relative rounded-[2rem] bg-gradient-to-br from-accent via-accent/45 to-teal-400/70 p-[2px] shadow-2xl">
-        <div className="relative h-56 w-44 overflow-hidden rounded-[calc(2rem-2px)] bg-surface-alt sm:h-64 sm:w-52 lg:h-80 lg:w-64">
+      {/* Main profile frame */}
+      <div className="hero-profile-frame relative">
 
+        {/* Portrait */}
+        <div className="hero-profile-photo">
           <img
             src={profileImageUrl}
             alt={personal.name}
             className="h-full w-full object-cover"
           />
+        </div>
 
-          <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/20 to-transparent" />
+        {/* Availability status */}
+        <div className="hero-profile-status">
+          <span className="hero-status-dot" />
+          <span>Open to Work</span>
         </div>
       </div>
 
       {/* Floating technology badges */}
-
       <TechBadge
         label="Airflow"
         icon={Workflow}
