@@ -833,3 +833,186 @@ html {
     transform: translate(80px, 5px);
   }
 }
+
+
+
+
+/* =========================================
+   Hero - New Typography and Profile Frame
+   ========================================= */
+
+/* Name typography */
+.hero-name {
+  font-family: 'Bungee Outline', sans-serif;
+  font-weight: 400;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  color: rgb(var(--color-accent));
+  overflow-wrap: anywhere;
+}
+
+/* Profile frame */
+.hero-profile-frame {
+  width: 260px;
+  padding: 9px;
+  border: 1px solid rgb(var(--color-accent) / 0.45);
+  border-radius: 28px;
+  background: linear-gradient(
+    145deg,
+    rgb(var(--color-accent) / 0.13),
+    #0b1424 45%,
+    rgb(20 184 166 / 0.08)
+  );
+  box-shadow:
+    0 20px 55px rgb(0 0 0 / 0.25),
+    0 0 28px rgb(var(--color-accent) / 0.10);
+}
+
+/* Portrait */
+.hero-profile-photo {
+  height: 285px;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #0b1424;
+  position: relative;
+}
+
+.hero-profile-photo img {
+  display: block;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+/* Availability status */
+.hero-profile-status {
+  min-height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  color: #e2e8f0;
+  font-family: var(--font-code);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.hero-status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 10px rgb(34 197 94 / 0.65);
+  animation: heroStatusPulse 2s ease-in-out infinite;
+}
+
+@keyframes heroStatusPulse {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 10px rgb(34 197 94 / 0.65);
+  }
+
+  50% {
+    opacity: 0.55;
+    box-shadow: 0 0 3px rgb(34 197 94 / 0.3);
+  }
+}
+
+/* Reposition badges around the larger frame */
+.hero-tech-airflow {
+  top: 10%;
+  left: -12%;
+}
+
+.hero-tech-python {
+  top: 32%;
+  right: -15%;
+}
+
+.hero-tech-sql {
+  bottom: 23%;
+  left: -14%;
+}
+
+.hero-tech-spark {
+  right: -11%;
+  bottom: 8%;
+}
+
+/* Larger desktop frame */
+@media (min-width: 1024px) {
+  .hero-profile-frame {
+    width: 330px;
+    padding: 11px;
+    border-radius: 30px;
+  }
+
+  .hero-profile-photo {
+    height: 365px;
+    border-radius: 22px;
+  }
+
+  .hero-profile-status {
+    min-height: 48px;
+    font-size: 13px;
+  }
+}
+
+/* Tablet and mobile */
+@media (max-width: 639px) {
+  .hero-name {
+    font-size: clamp(2.3rem, 10vw, 3.2rem);
+    line-height: 1.2;
+  }
+
+  .hero-profile-frame {
+    width: 245px;
+    padding: 8px;
+    border-radius: 24px;
+  }
+
+  .hero-profile-photo {
+    height: 270px;
+    border-radius: 17px;
+  }
+
+  .hero-profile-status {
+    min-height: 40px;
+    font-size: 11px;
+  }
+
+  .hero-tech-airflow {
+    left: -9%;
+  }
+
+  .hero-tech-python {
+    right: -9%;
+  }
+
+  .hero-tech-sql {
+    left: -9%;
+  }
+
+  .hero-tech-spark {
+    right: -9%;
+  }
+}
+
+/* Remove the previous horizontal offset */
+@media (min-width: 1024px) {
+  .hero-content-container {
+    transform: none;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .hero-status-dot {
+    animation: none;
+  }
+}
+
