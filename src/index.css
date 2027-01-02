@@ -1016,3 +1016,13 @@ html {
   }
 }
 
+
+/* Keep the complete Hero composition centered */
+@media (min-width: 1024px) {
+  .hero-content-container {
+    max-width: 1240px;
+    margin-inline: auto;
+    transform: none !important;
+  }
+}
+
