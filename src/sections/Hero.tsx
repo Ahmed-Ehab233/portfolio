@@ -26,7 +26,7 @@ export default function Hero() {
       className="relative min-h-screen flex items-center justify-center bg-surface-alt bg-dot-grid pt-24 pb-16 overflow-hidden"
     >
       <div className="hero-content-container relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 w-full">
-        <div className="flex flex-col lg:flex-row items-center justify-center gap-14 lg:gap-24">
+        <div className="flex w-full max-w-[1120px] mx-auto flex-col lg:flex-row items-center justify-center gap-14 lg:gap-20">
 
           {/* Profile image and floating technologies */}
           <div className="flex-shrink-0" data-reveal>
