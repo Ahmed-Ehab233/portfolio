@@ -843,11 +843,12 @@ html {
 
 /* Name typography */
 .hero-name {
-  font-family: 'Bungee Outline', sans-serif;
+  font-family: 'Monoton', sans-serif;
   font-weight: 400;
-  font-size: clamp(2.5rem, 5vw, 4.5rem);
-  line-height: 1.2;
-  letter-spacing: -0.035em;
+  font-size: clamp(2.5rem, 4.5vw, 4.3rem);
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-transform: uppercase;
   color: rgb(var(--color-accent));
   overflow-wrap: anywhere;
 }
@@ -964,11 +965,11 @@ html {
 
 /* Tablet and mobile */
 @media (max-width: 639px) {
-  .hero-name {
-    font-size: clamp(2.3rem, 10vw, 3.2rem);
-    line-height: 1.2;
+ .hero-name {
+    font-size: clamp(2rem, 9vw, 3rem);
+    line-height: 1.35;
   }
-
+   
   .hero-profile-frame {
     width: 245px;
     padding: 8px;
@@ -1026,3 +1027,48 @@ html {
   }
 }
 
+
+/* =========================================
+   Hero Profile - Theme Adaptation
+   ========================================= */
+
+/* Light mode */
+.light .hero-profile-frame {
+  background: #ffffff;
+  border-color: rgb(37 99 235 / 0.35);
+  box-shadow:
+    0 20px 55px rgb(15 23 42 / 0.10),
+    0 0 25px rgb(37 99 235 / 0.07);
+}
+
+.light .hero-profile-status {
+  color: #166534;
+}
+
+.light .hero-status-dot {
+  background: #16a34a;
+  box-shadow: 0 0 10px rgb(22 163 74 / 0.45);
+}
+
+/* Dark mode */
+.dark .hero-profile-frame {
+  background: linear-gradient(
+    145deg,
+    #142b49,
+    #0b1424 55%,
+    #102b3b
+  );
+  border-color: rgb(96 165 250 / 0.45);
+  box-shadow:
+    0 20px 55px rgb(0 0 0 / 0.3),
+    0 0 28px rgb(96 165 250 / 0.10);
+}
+
+.dark .hero-profile-status {
+  color: #86efac;
+}
+
+.dark .hero-status-dot {
+  background: #4ade80;
+  box-shadow: 0 0 10px rgb(74 222 128 / 0.65);
+}
